@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Probna verzija (v8b): samo raspored i izgled, sav sadržaj je oznaka "fali". Ne ide u pretraživače. -->
+  <!-- Probna verzija (v8c): raspored i tekst po uzoru (centar koji izdaje prostor terapeutima); slike i podaci koji
+       pripadaju uzoru (ime, adresa, telefon, cene, brojevi) su crvena oznaka "fali". Ne ide u pretraživače. -->
   <meta name="robots" content="noindex">
   <title>fali</title>
   <!-- Fontovi sa našeg servera (bez Google Fonts). -->
@@ -13,16 +14,17 @@
 </head>
 <body>
 
-<!-- Pravilo za oznake: tekst = "fali"; mesto koje nije tekst = "fali: slika / logo / mapa / ikona". Svaki link vodi na "#". -->
+<!-- Pravilo za oznake: ono što nedostaje je crveno (klasa "fali"; na tamnoj pozadini i "fali--tamno"). Podatak = "fali";
+     mesto koje nije tekst = "fali: slika / logo / mapa / video / ikona". Svaki link vodi na "#". -->
 
 <!-- Gornja traka: ostaje na vrhu; logo, dva linka (samo na širokom ekranu), dugme. -->
 <header class="nav">
-  <div class="frame frame--logo">fali: logo</div>
+  <div class="frame frame--logo fali">fali: logo</div>
   <nav class="nav__links">
-    <a href="#">fali</a>
-    <a href="#">fali</a>
+    <a href="#">Prostor</a>
+    <a href="#">Kontakt</a>
   </nav>
-  <a class="btn btn--nav" href="#">fali</a>
+  <a class="btn btn--nav" href="#">Upit za rezervaciju</a>
 </header>
 
 <main>
@@ -30,27 +32,27 @@
 <!-- 1. Vrh strane: oznaka u dva reda, veliki naslov, uvod, dva dugmeta; fotografija 4:3. -->
 <section class="hero">
   <div class="hero__text">
-    <p class="eyebrow">fali fali fali fali fali fali fali<br>fali fali fali fali fali fali fali fali fali fali</p>
-    <h1>fali fali fali fali fali fali</h1>
-    <p class="lead">fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+    <p class="eyebrow"><span class="fali">fali</span> · Beograd<br>Izdavanje prostora terapeutima i savetnicima</p>
+    <h1>Kutak u kom gradska žurba utihne.</h1>
+    <p class="lead"><span class="fali">fali</span> je prostor u središtu Beograda za psihoterapeute, savetnike i ostale stručnjake pomagačkih zanimanja kojima je za rad potrebno tiho, toplo i brižljivo uređeno okruženje.</p>
     <div class="btns">
-      <a class="btn btn--a" href="#">fali</a>
-      <a class="btn btn--b" href="#">fali</a>
+      <a class="btn btn--a" href="#">Pogledaj prostor</a>
+      <a class="btn btn--b" href="#">Upit za rezervaciju</a>
     </div>
   </div>
-  <div class="frame frame--hero">fali: slika</div>
+  <div class="frame frame--hero fali">fali: slika</div>
 </section>
 
 <!-- 2. Ideja: uspravna fotografija (na telefonu uska traka), oznaka, naslov, tri pasusa. -->
 <section class="idea">
-  <div class="frame frame--idea">fali: slika</div>
+  <div class="frame frame--idea fali">fali: slika</div>
   <div class="idea__text">
-    <p class="eyebrow">fali fali fali</p>
-    <h2>fali fali fali fali fali fali fali fali fali fali fali</h2>
+    <p class="eyebrow">Zamisao centra <span class="fali">fali</span></p>
+    <h2>Miran, prisan i udoban kutak usred gradskog jezgra.</h2>
     <div class="prose">
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <p>Premda je u najužem centru Beograda, u prostoru centra <span class="fali">fali</span> gradska vreva i žurba se ne čuju, pa je rad sa ljudima ovde bezbedan i neometan.</p>
+      <p>Radite li kao psihoterapeut ili u nekoj drugoj savetodavnoj, odnosno pomagačkoj struci, ovde vas čeka prisan, lepo uređen i potpuno opremljen prostor za rad.</p>
+      <p>Sobe odgovaraju radu jedan na jedan, uživo ili preko interneta, ali i manjim grupama: grupnim terapijama, radionicama, obukama i sličnim susretima. Oprema prati različite pomagačke i obrazovne delatnosti, pa su tu sto za masažu, strunjače, prostirke, projektori, table i još ponešto. Ako vam treba nešto posebno, rado ćemo se potruditi da vam izađemo u susret.</p>
     </div>
   </div>
 </section>
@@ -58,73 +60,73 @@
 <!-- 3. Šest kartica: fotografija, naslov, opis, linkovi (prve četiri kartice dva linka, poslednje dve jedan). -->
 <section class="rooms">
   <div class="rooms__head">
-    <p class="eyebrow">fali fali fali fali fali</p>
-    <h2>fali fali fali fali fali fali</h2>
+    <p class="eyebrow">Sobe koje se izdaju</p>
+    <h2>Sobe uređene za rad u miru.</h2>
   </div>
   <div class="cards">
     <article class="card">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Soba 1 · Mala soba</h3>
+      <p>Predviđena je za rad sa jednim klijentom ili sa parom. U njoj su dve fotelje, uz dodatnu stolicu kad zatreba, stočić, radni sto sa stolicom i priborom, mali prečišćivač vazduha, klima i Bluetooth zvučnik.</p>
+      <div class="card__links"><a href="#">Pogledajte sobu →</a><a href="#">Video obilazak (<span class="fali">fali: video</span>) →</a></div>
     </article>
     <article class="card">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Soba 2 · Srednja soba</h3>
+      <p>Odgovara individualnom radu, radu sa parovima i manjim grupama (najviše <span class="fali">fali</span> klijenata i terapeut). Ima dvosed i dve fotelje, a po potrebi se unose i dodatne stolice; tu su i stočić, radni sto sa stolicom i priborom, prečišćivač vazduha, klima i Bluetooth zvučnik.</p>
+      <div class="card__links"><a href="#">Pogledajte sobu →</a><a href="#">Video obilazak (<span class="fali">fali: video</span>) →</a></div>
     </article>
     <article class="card">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Soba 3 · Velika soba</h3>
+      <p>Najprostranija soba prima individualni rad, parove, grupe i manje obuke. U njoj su dve fotelje, dvosed, stočić, radni sto sa stolicom, prečišćivač vazduha i Bluetooth zvučnik, a kad zatreba dobija i stolove za obuku, flipčart tablu i projektor.</p>
+      <div class="card__links"><a href="#">Pogledajte sobu →</a><a href="#">Video obilazak (<span class="fali">fali: video</span>) →</a></div>
     </article>
     <article class="card card--natural">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Čekaonica · Kutak za predah</h3>
+      <p>Tih kutak u kom klijenti i terapeuti mogu da stignu na miru, sačekaju i odmore između dva susreta.</p>
+      <div class="card__links"><a href="#">Pogledajte čekaonicu →</a><a href="#">Video obilazak (<span class="fali">fali: video</span>) →</a></div>
     </article>
     <article class="card">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Kuhinja · Za pauze između termina</h3>
+      <p>Kuhinju može da koristi svaki terapeut koji radi kod nas. Dok ste tu, čekaju vas kafa, čaj, voda, sokovi, nešto slatko i grickalice.</p>
+      <div class="card__links"><a href="#">Pogledajte kuhinju →</a></div>
     </article>
     <article class="card">
-      <div class="frame frame--card">fali: slika</div>
-      <h3>fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <div class="card__links"><a href="#">fali →</a></div>
+      <div class="frame frame--card fali">fali: slika</div>
+      <h3>Sitnice koje čine <span class="fali">fali</span></h3>
+      <p>Sve je zamišljeno tako da vam bude prijatno od jutra do večeri: tu su kutak za odmor, dva toaleta i brižljivo birane sitnice koje čuvaju mirnu atmosferu.</p>
+      <div class="card__links"><a href="#">Pogledajte detalje →</a></div>
     </article>
   </div>
 </section>
 
 <!-- 4. Četiri stavke 01-04 u dve kolone: broj, naslov, jedna-dve rečenice. -->
 <section class="points">
-  <p class="eyebrow">fali fali fali fali fali fali</p>
-  <h2>fali fali fali fali fali fali</h2>
+  <p class="eyebrow">Sobe za terapeute · Beograd</p>
+  <h2>Prostor koji radi u vašu korist.</h2>
   <div class="points__grid">
     <div class="point">
       <p class="point__no">01</p>
-      <h3>fali fali fali fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <h3>Tišina i diskrecija usred centra Beograda</h3>
+      <p>Tih i neupadljiv prostor na središnjoj adresi (<span class="fali">fali</span>), sklonjen od gradske gužve.</p>
     </div>
     <div class="point">
       <p class="point__no">02</p>
-      <h3>fali fali fali fali fali fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <h3>Oprema i raspored koji prate vaš način rada</h3>
+      <p>Brižljivo sređene i dobro opremljene sobe lako se prilagode individualnom radu, radu sa parovima i radu sa grupom.</p>
     </div>
     <div class="point">
       <p class="point__no">03</p>
-      <h3>fali fali fali fali fali fali fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <h3>Lako zakazivanje i povlastice za stalne korisnike</h3>
+      <p>Termin se rezerviše brzo, a terapeuti koji dolaze redovno imaju posebne povlastice.</p>
     </div>
     <div class="point">
       <p class="point__no">04</p>
-      <h3>fali fali fali fali fali fali fali fali</h3>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <h3>Sve što vam treba između dva termina</h3>
+      <p>Terapeuti i njihovi klijenti mogu da koriste kuhinju, kutak za odmor, čekaonicu i dva toaleta.</p>
     </div>
   </div>
 </section>
@@ -132,29 +134,29 @@
 <!-- 5. Cenovnik: levo oznaka, naslov, uslovi i veliko dugme; desno četiri bloka sa cenama. -->
 <section class="prices">
   <div class="prices__info">
-    <p class="eyebrow">fali fali fali fali fali</p>
-    <h2>fali fali</h2>
+    <p class="eyebrow">Izdavanje prostora</p>
+    <h2>Cenovnik</h2>
     <div class="prose">
-      <p><strong>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</strong></p>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali <strong>fali fali</strong><br>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
-      <p>fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali fali</p>
+      <p><strong>Cene važe za <span class="fali">fali</span> minuta boravka u sobi. Između dva termina je pauza od <span class="fali">fali</span> minuta, koja se ne naplaćuje.</strong></p>
+      <p>Otkazivanje ili pomeranje termina je besplatno ako se javite najmanje <strong><span class="fali">fali</span> h ranije</strong>.<br>Ako otkažete kasnije od <span class="fali">fali</span> sata pre početka, termin se naplaćuje u punom iznosu.</p>
+      <p>Pojedinačni termin se plaća pre dolaska. Sa stalnim korisnicima se može dogovoriti jedan zbirni račun mesečno.</p>
+      <p>*Imate li dodatno pitanje ili poseban zahtev, javite nam se pre nego što rezervišete termin.</p>
     </div>
-    <a class="btn btn--big" href="#">fali fali fali fali fali</a>
+    <a class="btn btn--big" href="#">Upit za rezervaciju</a>
   </div>
   <div class="prices__list">
     <div class="price">
-      <p><strong>fali fali fali:</strong><br>fali fali fali fali · <strong>fali</strong></p>
-      <p>fali fali fali fali fali fali · <strong>fali</strong></p>
+      <p><strong>Individualni rad:</strong><br>Radnim danom do <span class="fali">fali</span> h · <strong><span class="fali">fali</span> RSD/h</strong></p>
+      <p>Radnim danom od <span class="fali">fali</span> h i vikendom · <strong><span class="fali">fali</span> RSD/h</strong></p>
     </div>
     <div class="price">
-      <p><strong>fali fali fali</strong> · <strong>fali</strong></p>
+      <p><strong>Rad sa parovima</strong> · <strong><span class="fali">fali</span> RSD/h</strong></p>
     </div>
     <div class="price">
-      <p><strong>fali fali:</strong><br>fali fali · <strong>fali</strong><br>fali fali fali · <strong>fali</strong></p>
+      <p><strong>Grupni rad:</strong><br>Do <span class="fali">fali</span> osoba · <strong><span class="fali">fali</span> RSD/h</strong><br>Više od <span class="fali">fali</span> osoba · <strong><span class="fali">fali</span> RSD/h</strong></p>
     </div>
     <div class="price">
-      <p><strong>fali fali fali fali fali fali:</strong><br>fali fali fali fali · <strong>fali fali</strong><br>fali fali fali · <strong>fali fali</strong></p>
+      <p><strong>Povlastice za stalne korisnike:</strong><br><span class="fali">fali</span> sati mesečno · <strong><span class="fali">fali</span> % popusta</strong><br><span class="fali">fali</span> sati mesečno · <strong><span class="fali">fali</span> % popusta</strong></p>
     </div>
   </div>
 </section>
@@ -162,16 +164,16 @@
 <!-- 6. Kontakt (zelena traka): oznaka, naslov, četiri reda sa ikonom; mapa. -->
 <section class="contact">
   <div class="contact__text">
-    <p class="eyebrow">fali</p>
-    <h2>fali fali fali fali</h2>
+    <p class="eyebrow">Kontakt</p>
+    <h2>Pronađite <span class="fali fali--tamno">fali</span></h2>
     <ul class="contact__list">
-      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>fali · <strong>fali fali</strong></span></a></li>
-      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>fali · <strong>fali fali fali fali fali</strong></span></a></li>
-      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>fali · <strong>fali fali</strong></span></a></li>
-      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>fali fali · <strong>fali fali</strong></span></a></li>
+      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>Adresa · <strong><span class="fali fali--tamno">fali</span></strong></span></a></li>
+      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>Email · <strong><span class="fali fali--tamno">fali</span></strong></span></a></li>
+      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>Telefon · <strong><span class="fali fali--tamno">fali</span></strong></span></a></li>
+      <li><a href="#"><span class="frame frame--icon" role="img" aria-label="fali: ikona" title="fali: ikona"></span><span>Instagram · <strong><span class="fali fali--tamno">fali</span></strong></span></a></li>
     </ul>
   </div>
-  <div class="frame frame--map">fali: mapa</div>
+  <div class="frame frame--map fali">fali: mapa</div>
 </section>
 
 </main>
@@ -179,14 +181,14 @@
 <!-- Podnožje: ime i podnaslov, kontakt u tri reda (nisu linkovi), logo (samo na širokom ekranu). -->
 <footer class="foot">
   <div class="foot__brand">
-    <p class="foot__name">fali</p>
-    <p class="foot__sub">fali fali fali fali fali</p>
+    <p class="foot__name"><span class="fali fali--tamno">fali</span></p>
+    <p class="foot__sub"><span class="fali fali--tamno">fali</span></p>
   </div>
   <div class="foot__contact">
-    <p><strong>fali</strong></p>
-    <p>fali fali · <strong>fali fali</strong><br>fali · <strong>fali fali fali fali fali</strong><br>fali · <strong>fali fali</strong></p>
+    <p><strong>Kontakt</strong></p>
+    <p>Instagram · <strong><span class="fali fali--tamno">fali</span></strong><br>Email · <strong><span class="fali fali--tamno">fali</span></strong><br>Telefon · <strong><span class="fali fali--tamno">fali</span></strong></p>
   </div>
-  <div class="frame frame--logo frame--foot">fali: logo</div>
+  <div class="frame frame--logo frame--foot fali">fali: logo</div>
 </footer>
 
 </body>

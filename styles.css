@@ -1,4 +1,5 @@
-/* novi/ (v8b, probna): raspored i izgled kao centarzavetrina.com, sav sadržaj je oznaka "fali".
+/* novi/ (v8c, probna): raspored i izgled kao centarzavetrina.com; tekst je po smislu kao na uzoru, a slike i podaci
+   koji pripadaju uzoru (ime, adresa, telefon, cene, brojevi) su crvena oznaka "fali".
    Mere (razmaci, veličine slova, boje) su izmerene na toj strani na 1366 px i 390 px. Fontovi su naši lokalni
    (Newsreader umesto njihovog serifnog, Figtree umesto Inter); folder assets/ je jedan iznad, objavi.sh ispravlja putanje. */
 
@@ -41,6 +42,7 @@
   --sand: #efe0ca;        /* pozadina odeljka sa karticama (tamo je na uzoru slika-tekstura) */
   --band: #f3efe6;        /* pozadina odeljka sa stavkama 01-04 */
   --frame: #d9cbb9;       /* prazan okvir "fali: ..." */
+  --fali: #a32318;        /* crvena oznaka onoga što nedostaje; kontrast >= 4.5:1 i na okviru (--frame) */
   --soft: #e9ded1;        /* sitan tekst u podnožju */
   --ink: #3f403c;         /* tekst */
   --head: #3f4a3c;        /* veliki naslovi */
@@ -113,6 +115,11 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   line-height: 1.2;
   text-align: center;
 }
+
+/* Ono što nedostaje (slika, ime, adresa, telefon, cena, broj): crvena slova. Stoji posle .frame, da pobedi njegovu boju.
+   Na zelenoj traci Kontakt nijedna crvena nema kontrast 4.5:1, pa oznaka na tamnoj pozadini dobija krem podlogu. */
+.fali { color: var(--fali); font-weight: 600; }
+.fali--tamno { padding: 0 0.3em; border-radius: 3px; background: var(--cream); }
 
 /* Dugme izgleda 38 px visoko kao na uzoru; providna ivica gore i dole širi metu za prst na 44 px. */
 .btn {
