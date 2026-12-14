@@ -39,18 +39,17 @@
 
 :root {
   --cream: #f5f0e8;       /* gornja traka, kartice, tekst na tamnom */
-  --sand: #efe0ca;        /* pozadina odeljka sa karticama (tamo je na uzoru slika-tekstura) */
-  --band: #f3efe6;        /* pozadina odeljka sa stavkama 01-04 */
-  --frame: #d9cbb9;       /* prazan okvir "fali: ..." */
-  --fali: #a32318;        /* crvena oznaka onoga što nedostaje; kontrast >= 4.5:1 i na okviru (--frame) */
+  --sand: #ead9bb;        /* pozadina odeljka sa karticama (tamo je na uzoru slika-tekstura) */
+  --band: #f3e9d2;        /* pozadina odeljka sa stavkama 01-04 */
+  --fali: #a32318;        /* crvena oznaka onoga što nedostaje; kontrast >= 4.5:1 na krem podlogama */
   --soft: #e9ded1;        /* sitan tekst u podnožju */
   --ink: #3f403c;         /* tekst */
-  --head: #3f4a3c;        /* veliki naslovi */
-  --head-2: #34483d;      /* naslovi kartica i stavki, linkovi u traci */
-  --muted: #586759;       /* oznake i linkovi u karticama; uzor ima #667568, ovde tamnije zbog kontrasta 4.5:1 */
-  --accent: #9c5238;      /* dugmad; uzor ima #a55e45, ovde tamnije zbog kontrasta 5:1 sa krem tekstom */
-  --accent-hover: #844430;
-  --green: #526a55;       /* traka Kontakt */
+  --head: #3f5a45;        /* veliki naslovi: zelena (zahtev 2026-12-15, sav obojen tekst je zelen) */
+  --head-2: #3f5a45;      /* naslovi kartica i stavki, linkovi u traci */
+  --muted: #3f5a45;       /* oznake i linkovi u karticama: ista zelena, kontrast >= 4.5:1 na krem podlogama */
+  --accent: #3f5a45;      /* dugmad: zelena sa krem tekstom */
+  --accent-hover: #2f4535;
+  --green: #3f5a45;       /* tekst i dugmad; traka Kontakt */
   --brown: #403c36;       /* podnožje */
   --line-nav: #e1dbd3;
   --line: #d6d2c8;        /* linije iznad stavki 01-04 */
@@ -68,7 +67,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: #f3e9d2;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -84,7 +83,7 @@ a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-/* Sve je u koloni širine najviše 1200 px na beloj pozadini, kao na uzoru. */
+/* Sve je u koloni širine najviše 1200 px na krem-zlatnoj pozadini. */
 .nav,
 main > section,
 .foot { max-width: 1200px; margin-inline: auto; }
@@ -103,20 +102,7 @@ main > section,
 h1 { color: var(--head); font-size: 48px; line-height: 1.05; letter-spacing: -1.8px; }
 h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1px; }
 
-/* Prazan okvir na mestu slike, logoa, mape ili ikone. */
-.frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--frame);
-  border: 1px dashed var(--brown);
-  color: var(--brown);
-  font-size: 14px;
-  line-height: 1.2;
-  text-align: center;
-}
-
-/* Ono što nedostaje (slika, ime, adresa, telefon, cena, broj): crvena slova. Stoji posle .frame, da pobedi njegovu boju.
+/* Ono što nedostaje (slika, ime, adresa, telefon, cena, broj): crvena slova. 
    Na zelenoj traci Kontakt nijedna crvena nema kontrast 4.5:1, pa oznaka na tamnoj pozadini dobija krem podlogu. */
 .fali { color: var(--fali); font-weight: 600; }
 .fali--tamno { padding: 0 0.3em; border-radius: 3px; background: var(--cream); }
@@ -162,29 +148,26 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   background: var(--cream);
   border-bottom: 1px solid var(--line-nav);
 }
-.frame--logo { width: 112px; height: 56px; font-size: 12px; }
+.nav__logo { font-size: 16px; }
 .nav__links { display: none; }
 
 /* ---------- 1. Vrh strane ---------- */
 
-.hero { display: flex; flex-direction: column; gap: 32px; padding: 56px 20px 72px; }
+.hero { display: flex; flex-direction: column; gap: 20px; padding: 36px 20px 47px; }
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.frame--hero { width: 100%; aspect-ratio: 350 / 260; }
 
 /* ---------- 2. Ideja ---------- */
 
-.idea { display: flex; flex-direction: column; gap: 24px; padding: 40px 20px; }
-.frame--idea { width: 100%; height: 107px; }
-.idea__text { display: flex; flex-direction: column; gap: 24px; }
+.idea { display: flex; flex-direction: column; gap: 16px; padding: 26px 20px; }
+.idea__text { display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- 3. Kartice ---------- */
 
-.rooms { display: flex; flex-direction: column; gap: 48px; padding: 72px 20px; background: var(--sand); }
-.rooms__head { display: flex; flex-direction: column; gap: 14px; }
-.cards { display: flex; flex-direction: column; gap: 36px; }
-.card { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--cream); }
-.frame--card { height: 250px; }
+.rooms { display: flex; flex-direction: column; gap: 30px; padding: 47px 20px; background: var(--sand); }
+.rooms__head { display: flex; flex-direction: column; gap: 9px; }
+.cards { display: flex; flex-direction: column; gap: 22px; }
+.card { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: var(--cream); }
 .card h3 { color: var(--head-2); font-size: 30px; line-height: 1.1; }
 .card p,
 .point p { font-size: 14px; line-height: 1.5; letter-spacing: -0.28px; }
@@ -203,53 +186,46 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 
 /* ---------- 4. Stavke 01-04 ---------- */
 
-.points { display: flex; flex-direction: column; gap: 32px; padding: 72px 20px; background: var(--band); }
+.points { display: flex; flex-direction: column; gap: 20px; padding: 47px 20px; background: var(--band); }
 .points .eyebrow { letter-spacing: 1px; }
-.points__grid { display: flex; flex-direction: column; gap: 16px; }
-.point { display: flex; flex-direction: column; gap: 12px; padding: 18px 0 22px; border-top: 1px solid var(--line); }
+.points__grid { display: flex; flex-direction: column; gap: 10px; }
+.point { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 14px; border-top: 1px solid var(--line); }
 .point .point__no { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 1px; }
 .point h3 { color: var(--head-2); font-size: 26px; line-height: 1.15; }
 
 /* ---------- 5. Cenovnik ---------- */
 
-.prices { display: flex; flex-direction: column; gap: 52px; padding: 80px 28px 88px; }
-.prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.prices__info .prose { padding-bottom: 46px; }
+.prices { display: flex; flex-direction: column; gap: 34px; padding: 52px 28px 57px; }
+.prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.prices__info .prose { padding-bottom: 30px; }
 /* Razmaci ispod teksta u blokovima prate prazne redove na uzoru. */
-.price { display: flex; flex-direction: column; gap: 12px; padding: 22px 0 48px; border-top: 1px solid var(--line-2); }
-.price:nth-child(2) { min-height: 115px; }
-.price:nth-child(3) { padding-top: 48px; }
-.price:nth-child(4) { padding-top: 44px; }
+.price { display: flex; flex-direction: column; gap: 8px; padding: 14px 0 31px; border-top: 1px solid var(--line-2); }
 .price strong { color: var(--head); }
 
 /* ---------- 6. Kontakt ---------- */
 
-.contact { display: flex; flex-direction: column; gap: 36px; padding: 72px 20px; background: var(--green); color: var(--cream); }
-.contact__text { display: flex; flex-direction: column; gap: 22px; }
+.contact { display: flex; flex-direction: column; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream); }
+.contact__text { display: flex; flex-direction: column; gap: 14px; }
 .contact .eyebrow { color: var(--cream); }
 .contact h2 { color: var(--cream); font-size: 48px; line-height: 1.08; }
 /* Redovi su na uzoru na 32 px; ovde 44 px zbog mete za prst (gornji i donji višak poništava margina). */
-.contact__list { margin: 28px 0 -6px; }
-.contact__list a { display: flex; align-items: center; gap: 21px; min-height: 44px; line-height: 1.25; }
-.frame--icon { flex: none; width: 20px; height: 20px; background: none; border-color: var(--cream); }
-.frame--map { width: 100%; aspect-ratio: 350 / 280; }
+.contact__list { margin: 18px 0 -6px; }
+.contact__list a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; }
 
 /* ---------- Podnožje ---------- */
 
-.foot { display: flex; flex-direction: column; gap: 28px; padding: 48px 20px; background: var(--brown); color: var(--soft); }
+.foot { display: flex; flex-direction: column; gap: 18px; padding: 32px 20px; background: var(--brown); color: var(--soft); }
 .foot__brand { display: flex; flex-direction: column; gap: 8px; }
 .foot__name { color: var(--cream); font-family: var(--serif); font-size: 32px; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase; }
 .foot__sub { font-size: 12px; line-height: 1.2; }
 .foot__contact { line-height: 1.2; }
 .foot__contact p + p { margin-top: 16px; }
-.frame--foot { display: none; }
 
 /* ---------- Široki ekran (uzor menja raspored na 810 px) ---------- */
 
 @media (min-width: 810px) {
   .nav { height: 80px; padding: 8px 56px; }
-  .frame--logo { width: 128px; height: 64px; }
-  /* Linkovi u traci: slova 13 px kao na uzoru, polje za prst 44 x 44 px. */
+    /* Linkovi u traci: slova 13 px kao na uzoru, polje za prst 44 x 44 px. */
   .nav__links { display: flex; gap: 6px; }
   .nav__links a {
     display: inline-flex;
@@ -263,39 +239,37 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
     font-weight: 500;
   }
 
-  .hero { flex-direction: row; align-items: center; gap: 64px; padding: 84px 56px 96px; }
-  .hero__text { flex: 1; gap: 18px; }
-  .hero h1 { max-width: 370px; }
-  .hero .lead { max-width: 440px; }
-  .frame--hero { flex: 0 1 540px; width: auto; aspect-ratio: 540 / 407; }
+  .hero { padding: 55px 56px 62px; }
+  .hero__text { gap: 12px; }
+  .hero h1 { max-width: 640px; }
+  .hero .lead { max-width: 560px; }
+  
+  .idea { padding: 78px 56px; }
+  .idea__text { max-width: 760px; }
 
-  .idea { flex-direction: row; align-items: center; gap: 96px; padding: 120px 56px; }
-  .frame--idea { flex: 0 1 360px; width: auto; height: auto; aspect-ratio: 360 / 420; }
-  .idea__text { flex: 1; }
+  .rooms { padding: 39px 40px 33px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
 
-  .rooms { padding: 60px 40px 50px; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; }
-  .card { min-height: 520px; }
-  .card--natural { min-height: 0; }
-
-  .points { gap: 36px; padding: 104px 40px; }
+  .points { gap: 22px; padding: 68px 40px; }
   .points h2 { max-width: 760px; }
-  .points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px 48px; }
-  .point { padding: 20px 0 24px; }
+  .points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px 48px; }
+  .point { padding: 13px 0 15px; }
 
-  .prices { flex-direction: row; align-items: flex-start; gap: 96px; padding: 120px 56px; }
+  .prices { flex-direction: row; align-items: flex-start; gap: 60px; padding: 78px 56px; }
   .prices__info,
   .prices__list { flex: 1; min-width: 0; }
 
-  .contact { flex-direction: row; align-items: flex-start; gap: 56px; padding: 112px 56px; }
+  .contact { padding: 73px 56px; }
   .contact__text { flex: 1; min-width: 0; }
-  .frame--map { flex: 0 1 544px; width: auto; aspect-ratio: 544 / 360; }
-
+  
   /* Tri bloka na mestima sa uzora: ime na 37 px, kontakt na 443 px, logo na 839 px od leve ivice. */
-  .foot { flex-direction: row; align-items: flex-start; gap: 0; min-height: 228px; padding: 64px 37px; }
+  .foot { flex-direction: row; align-items: flex-start; gap: 0; padding: 42px 37px; }
   .foot__brand { flex: 0 1 406px; gap: 5px; }
   .foot__contact { flex: 0 1 396px; }
-  .frame--foot { display: flex; flex: none; width: 243px; height: 122px; margin-top: -22px; }
+  }
+
+@media (min-width: 880px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
