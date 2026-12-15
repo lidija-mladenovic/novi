@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Probna verzija (v8c): raspored i tekst po uzoru (centar koji izdaje prostor terapeutima); slike i podaci koji
-       pripadaju uzoru (ime, adresa, telefon, cene, brojevi) su crvena oznaka "fali". Ne ide u pretraživače. -->
+  <!-- Probna verzija (v8c): raspored po uzoru (centar koji izdaje prostor terapeutima), tekst i podaci OLA prostora;
+       crvena oznaka "fali" ostaje samo na praznim mestima za sliku i mapu. Ne ide u pretraživače. -->
   <meta name="robots" content="noindex">
-  <title>fali</title>
+  <title>OLA prostor – izdavanje prostora za psihoterapeute, Novi Beograd</title>
   <!-- Fontovi sa našeg servera (bez Google Fonts). -->
   <link rel="preload" href="./assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,17 +16,17 @@
 </head>
 <body>
 
-<!-- Pravilo za oznake: ono što nedostaje je crveno (klasa "fali"; na tamnoj pozadini i "fali--tamno"). Podatak = "fali";
-     mesto koje nije tekst = "fali: slika / logo / mapa / video / ikona". Svaki link vodi na "#". -->
+<!-- Pravilo za oznake: samo mesto za sliku ili mapu koje je prazno je crveno (klasa "fali", tekst "fali: slika" /
+     "fali: mapa"). Tekst i podaci su obični. Linkovi vode na "#"; dugme Kontakt telefon i link Kontakt vode na #kontakt. -->
 
 <!-- Gornja traka: ostaje na vrhu; logo, dva linka (samo na širokom ekranu), dugme. -->
 <header class="nav">
-  <span class="fali nav__logo">fali</span>
+  <span class="nav__logo">OLA prostor</span>
   <nav class="nav__links">
     <a href="#">Prostor</a>
-    <a href="#">Kontakt</a>
+    <a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn btn--nav" href="#">Kontakt telefon<br>0653351315</a>
+  <a class="btn btn--nav" href="#kontakt">Kontakt telefon<br>0653351315</a>
 </header>
 
 <main>
@@ -36,7 +36,7 @@
   <div class="hero__text">
     <p class="eyebrow"><span><b>Prostor za izdavanje psihoterapeutima i srodnim delatnostima</b></span></p>
     <h1>Kutak u kom gradska žurba utihne.</h1>
-    <p class="lead"><span class="fali">Ola</span> je prostor namenjen za psihoterapeute, savetnike i ostale stručnjake pomagačkih zanimanja kojima je za rad potrebno tiho, toplo i brižljivo uređeno okruženje.</p>
+    <p class="lead">Ola je prostor namenjen za psihoterapeute, savetnike i ostale stručnjake pomagačkih zanimanja kojima je za rad potrebno tiho, toplo i brižljivo uređeno okruženje.</p>
   </div>
   <div class="frame frame--hero fali">fali: slika</div>
 </section>
@@ -125,22 +125,22 @@
     <p class="eyebrow">Izdavanje prostora</p>
     <h2>Cenovnik</h2>
     <div class="prose">
-      <p><strong>Cene važe za <span class="fali">60</span> minuta boravka u sobi.</strong><br><strong>790 dinara po satu</strong><br><b>Jedan dan nedeljno (svaki ponedeljak je samo vaša soba) 110e</b><br><b>Dva dana nedeljno (svaki utorak i cetvrtak je samo vaša soba) 200e</b></p>
-      <p>Otkazivanje ili pomeranje termina je besplatno ako se javite najmanje <strong><span class="fali">24</span>&nbsp;sata ranije</strong>.<br>Ako otkažete kasnije od <span class="fali">24</span> sata pre početka, termin se naplaćuje u punom iznosu.</p>
+      <p><strong>Cene važe za 60 minuta boravka u sobi.</strong><br><strong>790 dinara po satu</strong><br><b>Jedan dan nedeljno (svaki ponedeljak je samo vaša soba) 110e</b><br><b>Dva dana nedeljno (svaki utorak i cetvrtak je samo vaša soba) 200e</b></p>
+      <p>Otkazivanje ili pomeranje termina je besplatno ako se javite najmanje <strong>24&nbsp;sata ranije</strong>.<br>Ako otkažete kasnije od 24 sata pre početka, termin se naplaćuje u punom iznosu.</p>
       <p>*Imate li dodatno pitanje ili poseban zahtev, javite nam se pre nego što rezervišete termin.</p>
     </div>
   </div>
 </section>
 
 <!-- 6. Kontakt (zelena traka): oznaka, naslov, četiri reda; mapa. -->
-<section class="contact">
+<section class="contact" id="kontakt">
   <div class="contact__text">
     <p class="eyebrow">Kontakt</p>
     <h2>Pronađite <span><b>OLA prostor</b></span></h2>
     <ul class="contact__list">
       <li><a href="#">Adresa · &nbsp;Bulevar Arsenija Čarnojevića 33</a></li>
       <li><a href="#">Email · <span><b>olaprostornbg@gmail.com</b></span></a></li>
-      <li><a href="#">Telefon · <span><b>065/335-13-15</b></span></a></li>
+      <li><a href="tel:0653351315">Telefon · <span><b>065/335-13-15</b></span></a></li>
       <li><a href="#">Instagram: OLA psihoterapijski prostor Novi Beograd</a></li>
     </ul>
   </div>
@@ -148,6 +148,26 @@
 </section>
 
 </main>
+
+<!-- Dugme "Kontakt telefon": kopira broj i spušta na Kontakt. Bez skripte radi kao običan link na #kontakt. -->
+<script>
+(() => {
+  const btn = document.querySelector(".btn--nav");
+  btn.addEventListener("click", async e => {
+    e.preventDefault();
+    if (document.documentElement.classList.contains("uredi-na")) return;  // u režimu uređivanja ne radi ništa
+    let copied = false;
+    try { await navigator.clipboard.writeText("0653351315"); copied = true; }
+    catch (err) { console.error("Broj nije kopiran", err); }
+    document.getElementById("kontakt").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (!copied) return;
+    const t = document.createElement("div");
+    t.setAttribute("role", "status"); t.className = "toast"; t.textContent = "Broj je kopiran";
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2000);
+  });
+})();
+</script>
 
 </body>
 </html>

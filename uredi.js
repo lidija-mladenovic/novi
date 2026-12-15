@@ -1,6 +1,6 @@
 /* Privremeni režim uređivanja probne strane (novi/): dugme "Uredi stranicu" dole desno uključuje menjanje svakog
    teksta (klik) i svake slike / okvira slike (klik otvara izbor fajla). Izmene se čuvaju u localStorage ovog
-   pregledača i primenjuju se pri svakom učitavanju; "Sačuvaj fajl" preuzima celu stranu sa izmenama kao jedan HTML.
+   pregledača i primenjuju se pri svakom učitavanju; "Sačuvaj i pošalji" deli ili preuzima celu stranu sa izmenama kao jedan HTML.
    Isključenje: obrisati red <script src="uredi.js" defer></script> u novi/index.html. Bez zavisnosti, bez servera. */
 (() => {
   const KEY = "uredi:";  // localStorage: "uredi:t:<id>" = tekst (JSON stablo), "uredi:i:<id>" = slika (data URL)
@@ -42,7 +42,7 @@
     try { localStorage.setItem(KEY + k, v); }
     catch (err) {
       console.warn("uredi.js: izmena nije sačuvana", err);
-      if (!warned) { warned = true; alert("Prostor za čuvanje u pregledaču je pun. Poslednja izmena nije sačuvana; kliknite \"Sačuvaj fajl\" da je ne izgubite."); }
+      if (!warned) { warned = true; alert("Prostor za čuvanje u pregledaču je pun. Poslednja izmena nije sačuvana; kliknite \"Sačuvaj i pošalji\" da je ne izgubite."); }
     }
   };
 
@@ -86,10 +86,10 @@ html.uredi-na [data-uredi-id^="i"] { cursor: pointer; }`;
   bar.className = "uredi-ui uredi-traka";
   const hint = document.createElement("span");
   hint.textContent = "Kliknite na tekst da ga promenite, na sliku da izaberete novu. Izmene se čuvaju u ovom pregledaču.";
-  const saveBtn = document.createElement("button"), shareBtn = document.createElement("button"), resetBtn = document.createElement("button");
-  saveBtn.type = shareBtn.type = resetBtn.type = "button";
-  saveBtn.textContent = "Sačuvaj fajl"; shareBtn.textContent = "Objavi izgled"; resetBtn.textContent = "Poništi sve izmene";
-  bar.append(hint, saveBtn, shareBtn, resetBtn);
+  const saveBtn = document.createElement("button"), resetBtn = document.createElement("button");
+  saveBtn.type = resetBtn.type = "button";
+  saveBtn.textContent = "Sačuvaj i pošalji"; resetBtn.textContent = "Poništi sve izmene";
+  bar.append(hint, saveBtn, resetBtn);
 
   const toggle = document.createElement("button");
   toggle.type = "button"; toggle.className = "uredi-ui uredi-dugme"; toggle.textContent = "Uredi stranicu";
@@ -192,13 +192,8 @@ html.uredi-na [data-uredi-id^="i"] { cursor: pointer; }`;
     alert("Fajl nije napravljen. Otvorite stranu preko interneta (ne iz fajla na disku) i pokušajte ponovo.");
   };
 
-  // "Sačuvaj fajl": preuzima fajl.
+  // "Sačuvaj i pošalji": deli fajl (telefon: izbor aplikacije); bez deljenja preuzima fajl i kaže šta dalje.
   saveBtn.addEventListener("click", async () => {
-    try { download(await buildHtml()); } catch (err) { failed(err); }
-  });
-
-  // "Objavi izgled": deli fajl (telefon: izbor aplikacije); bez deljenja preuzima fajl i kaže šta dalje.
-  shareBtn.addEventListener("click", async () => {
     let html;
     try { html = await buildHtml(); } catch (err) { failed(err); return; }
     const file = new File([html], FILE_NAME, { type: "text/html" });
@@ -209,7 +204,7 @@ html.uredi-na [data-uredi-id^="i"] { cursor: pointer; }`;
       }
     } catch (err) {
       if (err && err.name === "AbortError") return;  // odustala je, bez poruke
-      console.warn("uredi.js: deljenje nije uspelo", err);
+      console.error("uredi.js: deljenje nije uspelo", err);
     }
     download(html);
     alert("Fajl je sačuvan, pošaljite ga bratu.");
