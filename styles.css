@@ -198,7 +198,7 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 /* ---------- 6. Kontakt ---------- */
 
 .contact { display: flex; flex-direction: column; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream); }
-.frame--map { width: 100%; aspect-ratio: 350 / 280; }
+.frame--map { width: 100%; aspect-ratio: 350 / 280; display: block; border: 0; }
 .contact__text { display: flex; flex-direction: column; gap: 14px; }
 .contact .eyebrow { color: var(--cream); }
 .contact h2 { color: var(--cream); font-size: 48px; line-height: 1.08; }
@@ -245,8 +245,8 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   .prices { padding: 78px 56px; }
 
   .contact { flex-direction: row; align-items: flex-start; gap: 56px; padding: 73px 56px; }
-  .contact__text { flex: 1; min-width: 0; }
-  .frame--map { flex: 0 1 544px; width: auto; aspect-ratio: 544 / 360; }
+  .contact__text { flex: 0 1 45%; min-width: 0; }
+  .frame--map { flex: 0 1 55%; min-width: 0; width: auto; aspect-ratio: 544 / 360; }
   }
 
 @media (min-width: 880px) {
