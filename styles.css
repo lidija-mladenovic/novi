@@ -41,8 +41,8 @@
   --cream: #f5f0e8;       /* gornja traka, kartice, tekst na tamnom */
   --sand: #ead9bb;        /* pozadina odeljka sa karticama (tamo je na uzoru slika-tekstura) */
   --band: #f3e9d2;        /* pozadina odeljka sa stavkama 01-04 */
+  --frame: #e8dcc0;       /* prazan okvir "fali: ..." (svetao pesak; crvena na njemu ima kontrast >= 4.5:1) */
   --fali: #a32318;        /* crvena oznaka onoga što nedostaje; kontrast >= 4.5:1 na krem podlogama */
-  --soft: #e9ded1;        /* sitan tekst u podnožju */
   --ink: #3f403c;         /* tekst */
   --head: #3f5a45;        /* veliki naslovi: zelena (zahtev 2026-12-15, sav obojen tekst je zelen) */
   --head-2: #3f5a45;      /* naslovi kartica i stavki, linkovi u traci */
@@ -53,7 +53,6 @@
   --brown: #403c36;       /* podnožje */
   --line-nav: #e1dbd3;
   --line: #d6d2c8;        /* linije iznad stavki 01-04 */
-  --line-2: #e0dfdd;      /* linije u cenovniku */
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -85,8 +84,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* Sve je u koloni širine najviše 1200 px na krem-zlatnoj pozadini. */
 .nav,
-main > section,
-.foot { max-width: 1200px; margin-inline: auto; }
+main > section { max-width: 1200px; margin-inline: auto; }
 
 /* ---------- Zajednički delovi ---------- */
 
@@ -101,6 +99,18 @@ main > section,
 
 h1 { color: var(--head); font-size: 48px; line-height: 1.05; letter-spacing: -1.8px; }
 h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1px; }
+
+/* Prazan okvir na mestu slike ili mape. */
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--frame);
+  border: 1px dashed var(--green);
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
 
 /* Ono što nedostaje (slika, ime, adresa, telefon, cena, broj): crvena slova. 
    Na zelenoj traci Kontakt nijedna crvena nema kontrast 4.5:1, pa oznaka na tamnoj pozadini dobija krem podlogu. */
@@ -128,9 +138,6 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .btn:focus-visible { outline-color: var(--brown); }
 /* Širine dugmadi sa uzora, da raspored ostane isti i sa kratkom oznakom. */
 .btn--nav { min-width: 148px; margin-block: -4px; padding: 10px 16px; border-width: 4px 0; font-size: 13px; line-height: 16px; }
-.btn--a { min-width: 147px; }
-.btn--b { min-width: 168px; }
-.btn--big { width: 250px; min-height: 78px; margin: 0; border: 0; border-radius: 2px; font-size: 24px; line-height: 24px; text-align: center; }
 
 .prose p + p { margin-top: 1.6em; }
 
@@ -155,11 +162,12 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 
 .hero { display: flex; flex-direction: column; gap: 20px; padding: 36px 20px 47px; }
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.frame--hero { width: 100%; aspect-ratio: 350 / 260; }
 
 /* ---------- 2. Ideja ---------- */
 
 .idea { display: flex; flex-direction: column; gap: 16px; padding: 26px 20px; }
+.frame--idea { width: 100%; height: 107px; }
 .idea__text { display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- 3. Kartice ---------- */
@@ -168,21 +176,10 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .rooms__head { display: flex; flex-direction: column; gap: 9px; }
 .cards { display: flex; flex-direction: column; gap: 22px; }
 .card { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: var(--cream); }
+.frame--card { height: 250px; }
 .card h3 { color: var(--head-2); font-size: 30px; line-height: 1.1; }
 .card p,
 .point p { font-size: 14px; line-height: 1.5; letter-spacing: -0.28px; }
-/* Linkovi su na uzoru na 30 px jedan ispod drugog; ovde 44 px, da se mete za prst ne preklapaju. */
-.card__links { display: flex; flex-direction: column; align-items: flex-start; margin-block: -12px; }
-.card__links a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-}
 
 /* ---------- 4. Stavke 01-04 ---------- */
 
@@ -195,31 +192,19 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 
 /* ---------- 5. Cenovnik ---------- */
 
-.prices { display: flex; flex-direction: column; gap: 34px; padding: 52px 28px 57px; }
-.prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.prices__info .prose { padding-bottom: 30px; }
-/* Razmaci ispod teksta u blokovima prate prazne redove na uzoru. */
-.price { display: flex; flex-direction: column; gap: 8px; padding: 14px 0 31px; border-top: 1px solid var(--line-2); }
-.price strong { color: var(--head); }
+.prices { padding: 52px 28px 57px; }
+.prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; }
 
 /* ---------- 6. Kontakt ---------- */
 
 .contact { display: flex; flex-direction: column; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream); }
+.frame--map { width: 100%; aspect-ratio: 350 / 280; }
 .contact__text { display: flex; flex-direction: column; gap: 14px; }
 .contact .eyebrow { color: var(--cream); }
 .contact h2 { color: var(--cream); font-size: 48px; line-height: 1.08; }
 /* Redovi su na uzoru na 32 px; ovde 44 px zbog mete za prst (gornji i donji višak poništava margina). */
 .contact__list { margin: 18px 0 -6px; }
 .contact__list a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; }
-
-/* ---------- Podnožje ---------- */
-
-.foot { display: flex; flex-direction: column; gap: 18px; padding: 32px 20px; background: var(--brown); color: var(--soft); }
-.foot__brand { display: flex; flex-direction: column; gap: 8px; }
-.foot__name { color: var(--cream); font-family: var(--serif); font-size: 32px; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase; }
-.foot__sub { font-size: 12px; line-height: 1.2; }
-.foot__contact { line-height: 1.2; }
-.foot__contact p + p { margin-top: 16px; }
 
 /* ---------- Široki ekran (uzor menja raspored na 810 px) ---------- */
 
@@ -239,13 +224,15 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
     font-weight: 500;
   }
 
-  .hero { padding: 55px 56px 62px; }
-  .hero__text { gap: 12px; }
+  .hero { flex-direction: row; align-items: center; gap: 64px; padding: 55px 56px 62px; }
+  .hero__text { flex: 1; gap: 12px; }
   .hero h1 { max-width: 640px; }
   .hero .lead { max-width: 560px; }
-  
-  .idea { padding: 78px 56px; }
-  .idea__text { max-width: 760px; }
+  .frame--hero { flex: 0 1 540px; width: auto; aspect-ratio: 540 / 407; }
+
+  .idea { flex-direction: row; align-items: center; gap: 96px; padding: 78px 56px; }
+  .frame--idea { flex: 0 1 360px; width: auto; height: auto; aspect-ratio: 360 / 420; }
+  .idea__text { flex: 1; max-width: 760px; }
 
   .rooms { padding: 39px 40px 33px; }
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
@@ -255,17 +242,11 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   .points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px 48px; }
   .point { padding: 13px 0 15px; }
 
-  .prices { flex-direction: row; align-items: flex-start; gap: 60px; padding: 78px 56px; }
-  .prices__info,
-  .prices__list { flex: 1; min-width: 0; }
+  .prices { padding: 78px 56px; }
 
-  .contact { padding: 73px 56px; }
+  .contact { flex-direction: row; align-items: flex-start; gap: 56px; padding: 73px 56px; }
   .contact__text { flex: 1; min-width: 0; }
-  
-  /* Tri bloka na mestima sa uzora: ime na 37 px, kontakt na 443 px, logo na 839 px od leve ivice. */
-  .foot { flex-direction: row; align-items: flex-start; gap: 0; padding: 42px 37px; }
-  .foot__brand { flex: 0 1 406px; gap: 5px; }
-  .foot__contact { flex: 0 1 396px; }
+  .frame--map { flex: 0 1 544px; width: auto; aspect-ratio: 544 / 360; }
   }
 
 @media (min-width: 880px) {

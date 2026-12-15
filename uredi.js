@@ -86,10 +86,10 @@ html.uredi-na [data-uredi-id^="i"] { cursor: pointer; }`;
   bar.className = "uredi-ui uredi-traka";
   const hint = document.createElement("span");
   hint.textContent = "Kliknite na tekst da ga promenite, na sliku da izaberete novu. Izmene se čuvaju u ovom pregledaču.";
-  const saveBtn = document.createElement("button"), resetBtn = document.createElement("button");
-  saveBtn.type = resetBtn.type = "button";
-  saveBtn.textContent = "Sačuvaj fajl"; resetBtn.textContent = "Poništi sve izmene";
-  bar.append(hint, saveBtn, resetBtn);
+  const saveBtn = document.createElement("button"), shareBtn = document.createElement("button"), resetBtn = document.createElement("button");
+  saveBtn.type = shareBtn.type = resetBtn.type = "button";
+  saveBtn.textContent = "Sačuvaj fajl"; shareBtn.textContent = "Objavi izgled"; resetBtn.textContent = "Poništi sve izmene";
+  bar.append(hint, saveBtn, shareBtn, resetBtn);
 
   const toggle = document.createElement("button");
   toggle.type = "button"; toggle.className = "uredi-ui uredi-dugme"; toggle.textContent = "Uredi stranicu";
@@ -157,36 +157,61 @@ html.uredi-na [data-uredi-id^="i"] { cursor: pointer; }`;
     const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => fail(r.error); r.readAsDataURL(blob);
   });
 
-  // "Sačuvaj fajl": cela strana sa izmenama, stil ubačen u stranu (bez fontova), slike kao data URL, bez režima uređivanja.
-  saveBtn.addEventListener("click", async () => {
-    try {
-      const doc = document.documentElement.cloneNode(true);
-      doc.classList.remove("uredi-na");
-      if (!doc.classList.length) doc.removeAttribute("class");
-      doc.querySelectorAll("[contenteditable]").forEach(e => e.removeAttribute("contenteditable"));
-      doc.querySelectorAll("[data-uredi-id]").forEach(e => e.removeAttribute("data-uredi-id"));
-      doc.querySelectorAll(".uredi-ui, script[src$='uredi.js'], link[rel=preload]").forEach(e => e.remove());
-      for (const link of doc.querySelectorAll("link[rel=stylesheet]")) {
-        const res = await fetch(link.href);
-        if (!res.ok) throw new Error(res.status + " " + link.href);
-        const style = document.createElement("style");
-        style.textContent = (await res.text()).replace(/@font-face\s*\{[^}]*\}\s*/g, "");
-        link.replaceWith(style);
-      }
-      for (const img of doc.querySelectorAll("img")) {
-        if (img.src.startsWith("data:")) continue;
-        const res = await fetch(img.src);
-        if (!res.ok) throw new Error(res.status + " " + img.src);
-        img.src = await toDataUrl(await res.blob());
-      }
-      const blob = new Blob(["<!doctype html>\n" + doc.outerHTML], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "stranica-izmenjena.html";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    } catch (err) {
-      console.warn("uredi.js: fajl nije napravljen", err);
-      alert("Fajl nije napravljen. Otvorite stranu preko interneta (ne iz fajla na disku) i pokušajte ponovo.");
+  // Cela strana sa izmenama: stil ubačen u stranu (bez fontova), slike kao data URL, bez režima uređivanja.
+  const buildHtml = async () => {
+    const doc = document.documentElement.cloneNode(true);
+    doc.classList.remove("uredi-na");
+    if (!doc.classList.length) doc.removeAttribute("class");
+    doc.querySelectorAll("[contenteditable]").forEach(e => e.removeAttribute("contenteditable"));
+    doc.querySelectorAll("[data-uredi-id]").forEach(e => e.removeAttribute("data-uredi-id"));
+    doc.querySelectorAll(".uredi-ui, script[src$='uredi.js'], link[rel=preload]").forEach(e => e.remove());
+    for (const link of doc.querySelectorAll("link[rel=stylesheet]")) {
+      const res = await fetch(link.href);
+      if (!res.ok) throw new Error(res.status + " " + link.href);
+      const style = document.createElement("style");
+      style.textContent = (await res.text()).replace(/@font-face\s*\{[^}]*\}\s*/g, "");
+      link.replaceWith(style);
     }
+    for (const img of doc.querySelectorAll("img")) {
+      if (img.src.startsWith("data:")) continue;
+      const res = await fetch(img.src);
+      if (!res.ok) throw new Error(res.status + " " + img.src);
+      img.src = await toDataUrl(await res.blob());
+    }
+    return "<!doctype html>\n" + doc.outerHTML;
+  };
+  const FILE_NAME = "stranica-izmenjena.html";
+  const download = html => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = FILE_NAME;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  const failed = err => {
+    console.warn("uredi.js: fajl nije napravljen", err);
+    alert("Fajl nije napravljen. Otvorite stranu preko interneta (ne iz fajla na disku) i pokušajte ponovo.");
+  };
+
+  // "Sačuvaj fajl": preuzima fajl.
+  saveBtn.addEventListener("click", async () => {
+    try { download(await buildHtml()); } catch (err) { failed(err); }
+  });
+
+  // "Objavi izgled": deli fajl (telefon: izbor aplikacije); bez deljenja preuzima fajl i kaže šta dalje.
+  shareBtn.addEventListener("click", async () => {
+    let html;
+    try { html = await buildHtml(); } catch (err) { failed(err); return; }
+    const file = new File([html], FILE_NAME, { type: "text/html" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Izmene sajta" });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;  // odustala je, bez poruke
+      console.warn("uredi.js: deljenje nije uspelo", err);
+    }
+    download(html);
+    alert("Fajl je sačuvan, pošaljite ga bratu.");
   });
 })();
