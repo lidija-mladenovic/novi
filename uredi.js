@@ -56,6 +56,25 @@
     unit.replaceChildren(img);
   };
 
+  // Otisak izvorne strane (djb2) čuva se uz izmene; ako se strana promenila, stare izmene se brišu, ne primenjuju.
+  let hash = 5381;
+  for (const e of [...texts, ...images])
+    for (const ch of e.tagName + "|" + (e.tagName === "IMG" ? e.getAttribute("src") : e.textContent.trim()))
+      hash = ((hash * 33) ^ ch.charCodeAt(0)) >>> 0;
+  const VER = String(hash);
+  const saved = Object.keys(localStorage).filter(k => k.startsWith(KEY) && k !== KEY + "v");
+  const stale = saved.length > 0 && localStorage.getItem(KEY + "v") !== VER;
+  if (stale) saved.forEach(k => localStorage.removeItem(k));
+  store("v", VER);
+  if (stale) {
+    const note = document.createElement("div");
+    note.className = "uredi-ui"; note.setAttribute("role", "status");
+    note.style.cssText = "position:fixed;left:12px;right:12px;bottom:70px;z-index:1001;padding:12px 16px;border-radius:8px;background:#2f2a24;color:#fff;font:15px/1.4 system-ui,sans-serif";
+    note.textContent = "Stranica je ažurirana na novu verziju; ranije izmene sa ovog telefona su obrisane.";
+    document.body.append(note);
+    setTimeout(() => note.remove(), 6000);
+  }
+
   // Sačuvane izmene važe i kad je režim uređivanja isključen.
   for (const e of texts) {
     const v = localStorage.getItem(KEY + "t:" + e.dataset.urediId);
