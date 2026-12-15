@@ -1,5 +1,4 @@
-/* novi/ (v8c, probna): raspored i izgled kao centarzavetrina.com; tekst je po smislu kao na uzoru, a slike i podaci
-   koji pripadaju uzoru (ime, adresa, telefon, cene, brojevi) su crvena oznaka "fali".
+/* novi/ (v8c, probna): raspored i izgled kao centarzavetrina.com; tekst, slike i podaci su OLA prostora.
    Mere (razmaci, veličine slova, boje) su izmerene na toj strani na 1366 px i 390 px. Fontovi su naši lokalni
    (Newsreader umesto njihovog serifnog, Figtree umesto Inter); folder assets/ je jedan iznad, objavi.sh ispravlja putanje. */
 
@@ -41,8 +40,6 @@
   --cream: #f5f0e8;       /* gornja traka, kartice, tekst na tamnom */
   --sand: #ead9bb;        /* pozadina odeljka sa karticama (tamo je na uzoru slika-tekstura) */
   --band: #f3e9d2;        /* pozadina odeljka sa stavkama 01-04 */
-  --frame: #e8dcc0;       /* prazan okvir "fali: ..." (svetao pesak; crvena na njemu ima kontrast >= 4.5:1) */
-  --fali: #a32318;        /* crvena oznaka onoga što nedostaje; kontrast >= 4.5:1 na krem podlogama */
   --ink: #3f403c;         /* tekst */
   --head: #3f5a45;        /* veliki naslovi: zelena (zahtev 2026-12-15, sav obojen tekst je zelen) */
   --head-2: #3f5a45;      /* naslovi kartica i stavki, linkovi u traci */
@@ -99,23 +96,11 @@ main > section { max-width: 1200px; margin-inline: auto; }
 
 h1 { color: var(--head); font-size: 48px; line-height: 1.05; letter-spacing: -1.8px; }
 h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1px; }
+.slogan { color: var(--head); font-family: var(--serif); font-size: 24px; line-height: 1.2; }
 
-/* Prazan okvir na mestu slike ili mape. */
-.frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--frame);
-  border: 1px dashed var(--green);
-  font-size: 14px;
-  line-height: 1.2;
-  text-align: center;
-}
-
-/* Ono što nedostaje (slika, ime, adresa, telefon, cena, broj): crvena slova. 
-   Na zelenoj traci Kontakt nijedna crvena nema kontrast 4.5:1, pa oznaka na tamnoj pozadini dobija krem podlogu. */
-.fali { color: var(--fali); font-weight: 600; }
-.fali--tamno { padding: 0 0.3em; border-radius: 3px; background: var(--cream); }
+/* Okvir fotografije. Natpis "Ola prostor" je deo slike, pa odnos strana okvira prati sliku da se ne odseče. */
+.frame { position: relative; overflow: hidden; }
+.frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Dugme izgleda 38 px visoko kao na uzoru; providna ivica gore i dole širi metu za prst na 44 px. */
 .btn {
@@ -162,12 +147,12 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 
 .hero { display: flex; flex-direction: column; gap: 20px; padding: 36px 20px 47px; }
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.frame--hero { width: 100%; aspect-ratio: 350 / 260; }
+.frame--hero { width: 100%; aspect-ratio: 1206 / 677; }
 
 /* ---------- 2. Ideja ---------- */
 
 .idea { display: flex; flex-direction: column; gap: 16px; padding: 26px 20px; }
-.frame--idea { width: 100%; height: 107px; }
+.frame--idea { width: 100%; aspect-ratio: 1206 / 661; }
 .idea__text { display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- 3. Kartice ---------- */
@@ -176,12 +161,13 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .rooms__head { display: flex; flex-direction: column; gap: 9px; }
 .cards { display: flex; flex-direction: column; gap: 22px; }
 .card { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: var(--cream); }
-.frame--card { height: 250px; }
+.frame--card { aspect-ratio: 4 / 3; }
+.frame--soba-1 img { object-position: 50% 25%; } /* uspravna slika: vide se i natpis i nameštaj */
 .card h3 { color: var(--head-2); font-size: 30px; line-height: 1.1; }
 .card p,
 .point p { font-size: 14px; line-height: 1.5; letter-spacing: -0.28px; }
 
-/* ---------- 4. Stavke 01-04 ---------- */
+/* ---------- 4. Stavke 01-04 i 6. Česta pitanja ---------- */
 
 .points { display: flex; flex-direction: column; gap: 20px; padding: 47px 20px; background: var(--band); }
 .points .eyebrow { letter-spacing: 1px; }
@@ -195,7 +181,7 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .prices { padding: 52px 28px 57px; }
 .prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; }
 
-/* ---------- 6. Kontakt ---------- */
+/* ---------- 7. Kontakt ---------- */
 
 .contact { display: flex; flex-direction: column; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream); }
 .frame--map { width: 100%; aspect-ratio: 350 / 280; display: block; border: 0; }
@@ -204,7 +190,7 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .contact h2 { color: var(--cream); font-size: 48px; line-height: 1.08; }
 /* Redovi su na uzoru na 32 px; ovde 44 px zbog mete za prst (gornji i donji višak poništava margina). */
 .contact__list { margin: 18px 0 -6px; }
-.contact__list a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; }
+.contact__list a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; white-space: pre-wrap; } /* pre-wrap: u flex redu ostaje razmak posle tačke */
 
 /* ---------- Široki ekran (uzor menja raspored na 810 px) ---------- */
 
@@ -228,13 +214,13 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   .hero__text { flex: 1; gap: 12px; }
   .hero h1 { max-width: 640px; }
   .hero .lead { max-width: 560px; }
-  .frame--hero { flex: 0 1 540px; width: auto; aspect-ratio: 540 / 407; }
+  .frame--hero { flex: 0 1 540px; width: auto; }
 
   .idea { flex-direction: row; align-items: center; gap: 96px; padding: 78px 56px; }
-  .frame--idea { flex: 0 1 360px; width: auto; height: auto; aspect-ratio: 360 / 420; }
+  .frame--idea { flex: 0 1 360px; width: auto; }
   .idea__text { flex: 1; max-width: 760px; }
 
-  .rooms { padding: 39px 40px 33px; }
+  .rooms { padding: 39px 40px 33px; scroll-margin-top: 80px; } /* link Prostor: naslov ne ostaje ispod gornje trake */
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
 
   .points { gap: 22px; padding: 68px 40px; }
