@@ -167,7 +167,7 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .card p,
 .point p { font-size: 14px; line-height: 1.5; letter-spacing: -0.28px; }
 
-/* ---------- 4. Stavke 01-04 i 6. Česta pitanja ---------- */
+/* ---------- 4. Stavke 01-04 ---------- */
 
 .points { display: flex; flex-direction: column; gap: 20px; padding: 47px 20px; background: var(--band); }
 .points .eyebrow { letter-spacing: 1px; }
